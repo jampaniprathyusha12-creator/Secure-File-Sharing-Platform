@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Secure file sharing with expiring download links.">
+    <title>SecureShare - File Sharing Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <span>SecureShare</span>
+        </div>
+
+        <div class="security-status">
+            <span class="status-dot"></span>
+            Secure File Sharing
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="eyebrow">PRIVATE FILE TRANSFER</span>
+            <h1>Share files <span>securely.</span></h1>
+            <p>
+                Upload your files, create protected download links,
+                and control when and how they can be accessed.
+            </p>
+        </section>
+
+        <section class="upload-card">
+
+            <div class="card-heading">
+                <div>
+                    <h2>Upload your file</h2>
+                    <p>Maximum file size: 10 MB</p>
+                </div>
+                <div class="lock-icon">🔒</div>
+            </div>
+
+            <form id="uploadForm">
+
+                <label class="upload-area" for="fileInput">
+                    <div class="upload-icon">↑</div>
+                    <h3>Choose a file to share</h3>
+                    <p>PDF, JPG, PNG, TXT or ZIP</p>
+                    <span class="browse-button">Browse Files</span>
+                    <input type="file" id="fileInput" name="file" accept=".pdf,.jpg,.jpeg,.png,.txt,.zip" required>
+                </label>
+
+                <div id="fileInfo" class="file-info">
+                    No file selected
+                </div>
+
+                <div class="settings-grid">
+
+                    <div class="form-group">
+                        <label for="expiresIn">Link expiration</label>
+                        <select id="expiresIn" name="expiresIn">
+                            <option value="5">5 minutes</option>
+                            <option value="30" selected>30 minutes</option>
+                            <option value="60">1 hour</option>
+                            <option value="1440">24 hours</option>
+                            <option value="10080">7 days</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="maxDownloads">Maximum downloads</label>
+                        <select id="maxDownloads" name="maxDownloads">
+                            <option value="1">1 download</option>
+                            <option value="3" selected>3 downloads</option>
+                            <option value="5">5 downloads</option>
+                            <option value="10">10 downloads</option>
+                            <option value="50">50 downloads</option>
+                            <option value="100">100 downloads</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="uploadButton" class="upload-button">
+                    Generate Secure Link
+                </button>
+
+                <p id="statusMessage" class="status-message"></p>
+
+            </form>
+
+            <section id="resultSection" class="result-section hidden">
+                <div class="success-icon">✓</div>
+                <h3>Your secure link is ready!</h3>
+                <p>Share this link with the intended recipient.</p>
+
+                <div class="link-box">
+                    <input type="text" id="downloadLink" readonly>
+                    <button type="button" id="copyButton">Copy</button>
+                </div>
+
+                <p id="expiryInfo" class="expiry-info"></p>
+            </section>
+
+        </section>
+
+        <section class="features">
+            <div class="feature">
+                <span>🔐</span>
+                <h3>Secure Tokens</h3>
+                <p>Random download tokens protect file access.</p>
+            </div>
+
+            <div class="feature">
+                <span>⏱️</span>
+                <h3>Link Expiration</h3>
+                <p>Links automatically become unavailable after expiry.</p>
+            </div>
+
+            <div class="feature">
+                <span>📥</span>
+                <h3>Download Limits</h3>
+                <p>Control the maximum number of downloads.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>SecureShare — Private and controlled file sharing.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
